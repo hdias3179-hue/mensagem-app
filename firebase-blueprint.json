@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's profile, privacy settings, and visual personalization preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Full display name." },
+        "username": { "type": "string", "description": "Unique handle." },
+        "usernameLower": { "type": "string", "description": "Lowercase handle for lookup." },
+        "bio": { "type": "string", "description": "Profile bio." },
+        "statusText": { "type": "string", "description": "Current status mood/message." },
+        "avatarBase64": { "type": "string", "description": "Compressed profile photo encoded in Base64." },
+        "online": { "type": "boolean", "description": "Online presence indicator." },
+        "lastSeenText": { "type": "string", "description": "Human-readable last seen label." },
+        "privacyPhoto": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "privacyStatus": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "privacyLastSeen": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "themePreset": { "type": "string", "enum": ["dark_cyan", "light", "neon_blue", "purple", "green", "custom"] },
+        "accentColorHex": { "type": "string", "description": "Hex accent color." },
+        "wallpaperId": { "type": "string", "enum": ["network_glow", "midnight", "ocean", "grid"] },
+        "textScale": { "type": "number", "description": "Chat text size multiplier." },
+        "notificationSound": { "type": "string", "description": "Selected notification chime." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "username", "usernameLower", "online", "createdAt", "updatedAt"]
+    },
+    "PrivateUserSettings": {
+      "title": "PrivateUserSettings",
+      "description": "Owner-only PII (email, phone) and security settings (PIN, biometrics, blocked users, devices).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "pinLockEnabled": { "type": "boolean" },
+        "pinHash": { "type": "string" },
+        "biometricEnabled": { "type": "boolean" },
+        "blockedUids": { "type": "array" },
+        "connectedDevices": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "pinLockEnabled", "biometricEnabled", "createdAt", "updatedAt"]
+    },
+    "DirectoryUser": {
+      "title": "DirectoryUser",
+      "description": "Public non-PII user directory entry for searching contacts by name or username.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "statusText": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "online": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "usernameLower", "displayName", "online", "discoverable", "createdAt", "updatedAt"]
+    },
+    "ContactEntry": {
+      "title": "ContactEntry",
+      "description": "User's personal saved contact entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contactUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "customSound": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contactUid", "displayName", "favorite", "blocked", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct chat, group, channel, or community room.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "type": { "type": "string", "enum": ["direct", "group", "channel", "community"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "participantNames": { "type": "object" },
+        "adminUids": { "type": "array" },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "lastMessageStatus": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "pinnedByUids": { "type": "array" },
+        "favoriteByUids": { "type": "array" },
+        "unreadCounts": { "type": "object" },
+        "allowMemberMessages": { "type": "boolean" },
+        "allowMemberInvites": { "type": "boolean" },
+        "communityGroupIds": { "type": "array" },
+        "followerCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "type", "title", "adminUids", "lastMessageText", "lastMessageSenderId", "lastMessageType", "lastMessageStatus", "lastMessageAt", "allowMemberMessages", "allowMemberInvites", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "image", "video", "document", "audio", "location", "contact", "poll"] },
+        "mediaName": { "type": "string" },
+        "mediaMimeType": { "type": "string" },
+        "mediaSizeBytes": { "type": "integer" },
+        "mediaBase64": { "type": "string" },
+        "audioDurationMs": { "type": "integer" },
+        "waveform": { "type": "array" },
+        "transcription": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "forwardedFrom": { "type": "string" },
+        "reactions": { "type": "object" },
+        "deliveredToUids": { "type": "array" },
+        "readByUids": { "type": "array" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollVotes": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "participantUids", "text", "messageType", "deliveredToUids", "readByUids", "edited", "deleted", "pinned", "createdAt", "updatedAt"]
+    },
+    "StatusPost": {
+      "title": "StatusPost",
+      "description": "Ephemeral 24-hour status update.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarBase64": { "type": "string" },
+        "visibleToUids": { "type": "array" },
+        "contentType": { "type": "string", "enum": ["text", "image", "video"] },
+        "text": { "type": "string" },
+        "emoji": { "type": "string" },
+        "bgColorHex": { "type": "string" },
+        "mediaBase64": { "type": "string" },
+        "viewerUids": { "type": "array" },
+        "reactions": { "type": "object" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "visibleToUids", "contentType", "text", "bgColorHex", "viewerUids", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC call signaling session document.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "connected", "ended", "declined", "missed"] },
+        "sdpOffer": { "type": "string" },
+        "sdpAnswer": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "participantUids", "callType", "status", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "IceCandidateDoc": {
+      "title": "IceCandidateDoc",
+      "description": "WebRTC ICE candidate signaling message.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "candidate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "senderId", "participantUids", "sdpMid", "sdpMLineIndex", "candidate", "createdAt"]
+    },
+    "AiChatMessage": {
+      "title": "AiChatMessage",
+      "description": "Mensagem AI personal assistant conversation message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "actionType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and visual preferences."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserSettings" },
+      "description": "Owner-only PII and security lock settings."
+    },
+    "/user_directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryUser" },
+      "description": "Public non-PII contact discovery directory."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/ContactEntry" },
+      "description": "User's saved contacts."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct chats, groups, channels, and communities accessible strictly by participants."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages scoped by denormalized participantUids."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusPost" },
+      "description": "24-hour temporary statuses visible to selected contacts."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC voice/video call signaling rooms."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateDoc" },
+      "description": "WebRTC ICE candidates scoped to call participants."
+    },
+    "/users/{userId}/ai_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiChatMessage" },
+      "description": "Owner-only Mensagem AI assistant history."
+    }
+  }
+}

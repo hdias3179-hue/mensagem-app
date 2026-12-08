@@ -1,0 +1,6 @@
+{
+  "name": "Mensagem",
+  "description": "Aplicativo de mensagens instantâneas em tempo real com Firebase Auth, Cloud Firestore, áudio, chamadas WebRTC e Mensagem AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
