@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "503286871191",
+    "project_id": "mensagem-e5ca3",
+    "storage_bucket": "mensagem-e5ca3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:503286871191:android:f5e1b13c45f8dd0a8f65d2",
+        "android_client_info": {
+          "package_name": "com.aistudio.mensagem.k8x4vz"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "503286871191-r56njufojrqg40d0ob2e3am8h0v4dh4u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWVu3LOiSzEHBBGEx1gXc9bGJu-WooaIM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "503286871191-r56njufojrqg40d0ob2e3am8h0v4dh4u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
